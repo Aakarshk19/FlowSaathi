@@ -1,0 +1,24 @@
+# Runtime dependencies. Keep in sync with [project.dependencies] in pyproject.toml.
+alembic>=1.14,<2
+asyncpg>=0.30,<1
+chromadb>=0.5,<2
+cryptography>=43
+email-validator>=2.2,<3
+fastapi>=0.115,<1
+httpx>=0.28,<1
+openai>=1.60,<2
+passlib[argon2]>=1.7.4,<2
+pydantic-settings>=2.7,<3
+psycopg[binary]>=3.2,<4
+PyJWT>=2.10,<3
+sentence-transformers>=3,<6
+sqlalchemy[asyncio]>=2.0.36,<3
+tzdata
+uvicorn[standard]>=0.32,<1
+
+# Development and test dependencies (the project also exposes these as the
+# `dev` optional dependency group in pyproject.toml).
+aiosqlite>=0.20,<1
+pytest>=8.3,<9
+pytest-asyncio>=0.24,<1
+ruff>=0.8,<1

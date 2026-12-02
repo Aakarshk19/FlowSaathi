@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-flowsaathi}
+      POSTGRES_USER: ${POSTGRES_USER:-flowsaathi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-production}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports: ["5433:5432"]
+
+  app:
+    build: .
+    env_file: [.env]
+    environment:
+      # Inside Docker the database host is the service name, whatever .env says.
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-flowsaathi}:${POSTGRES_PASSWORD:-change-me-in-production}@postgres:5432/${POSTGRES_DB:-flowsaathi}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - app-data:/app/backend/data # vector index + downloaded embedding model
+    ports: ["8000:8000"]
+
+volumes:
+  postgres-data:
+  app-data:
